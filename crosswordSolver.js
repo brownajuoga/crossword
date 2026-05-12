@@ -114,13 +114,41 @@ function backtrack(slots, words, assignment, intersections, solutions) {
     
     // Returns:
     //   void (solutions array is modified)
+    // If we already found 2 solutions, stop early (no need to find more)
+    if (solutions.length >= 2) return;
     
-    // TODO: If all slots filled, check and record solution
-    // TODO: Select next unassigned slot (with fewest options)
-    // TODO: Try each unused word of correct length
-    // TODO: Check if word fits constraints
-    // TODO: If fits, assign and recurse
-    // TODO: If solution count > 1, we can stop early
+    // Check if all slots are filled
+    if (Object.keys(assignment).length === slots.length) {
+        // Found a complete solution - store a copy
+        solutions.push({ ...assignment });
+        return;
+    }
+    
+    // Select next unassigned slot (with fewest options)
+    const usedWords = Object.values(assignment);
+    const usedWordsSet = new Set(usedWords);
+    const nextSlot = selectNextSlot(slots, assignment, words, usedWordsSet, intersections);
+    
+    // If no slot available (should not happen), return
+    if (!nextSlot) return;
+    
+    // Get candidate words for this slot
+    const candidates = getCandidates(nextSlot, words, usedWordsSet, assignment, intersections);
+    
+    // Try each candidate word
+    for (const word of candidates) {
+        // Assign word to slot
+        assignment[nextSlot.id] = word;
+        
+        // Recurse
+        backtrack(slots, words, assignment, intersections, solutions);
+        
+        // Backtrack - remove assignment
+        delete assignment[nextSlot.id];
+        
+        // Early exit if we found multiple solutions
+        if (solutions.length >= 2) return;
+    }
 }
 
 // Helper 7: Get candidate words for a slot
@@ -135,10 +163,48 @@ function getCandidates(slot, words, usedWords, currentAssignment, intersections)
     // Returns:
     //   array of words that fit length and constraints
     
-    // TODO: Filter words by length match
-    // TODO: Filter out already used words
-    // TODO: Check intersection constraints
-    // TODO: Return filtered list
+    const candidates = [];
+    
+    // Filter words by length match
+    const wordsOfCorrectLength = words.filter(word => word.length === slot.length);
+    
+    // For each word, check if it can be placed
+    for (const word of wordsOfCorrectLength) {
+        // Filter out already used words
+        if (usedWords.has(word)) continue;
+        
+        // Check intersection constraints
+        let fitsConstraints = true;
+        
+        // Check each intersection point
+        for (const intersection of intersections[slot.id] || []) {
+            const otherSlotId = intersection.slotId;
+            const otherWord = currentAssignment[otherSlotId];
+            
+            // If the intersecting slot hasn't been filled yet, skip constraint check
+            if (!otherWord) continue;
+            
+            // Get letter from current word at intersection position
+            const currentLetter = word[intersection.position];
+            
+            // Get letter from other word at intersecting position
+            const otherLetter = otherWord[intersection.intersectingPosition];
+            
+            // Letters must match
+            if (currentLetter !== otherLetter) {
+                fitsConstraints = false;
+                break;
+            }
+        }
+        
+        // If word fits all constraints, add to candidates
+        if (fitsConstraints) {
+            candidates.push(word);
+        }
+    }
+    
+    // Return filtered list
+    return candidates;
 }
 
 // Helper 8: Select next slot to fill (MRV heuristic)
