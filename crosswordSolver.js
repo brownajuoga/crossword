@@ -346,9 +346,21 @@ function countTotalNumbers(grid) {
     // Returns:
     //   sum of all numeric values in grid
     
-    // TODO: Iterate through grid
-    // TODO: If char is digit, add parseInt value
-    // TODO: Return total sum
+    let total = 0;
+    
+    // Iterate through grid
+    for (let i = 0; i < grid.length; i++) {
+        for (let j = 0; j < grid[0].length; j++) {
+            const cell = grid[i][j];
+            // If char is digit, add parseInt value
+            if (cell >= '0' && cell <= '9') {
+                total += parseInt(cell, 10);
+            }
+        }
+    }
+    
+    // Return total sum
+    return total;
 }
 
 // Export for testing (if using Node.js modules)
