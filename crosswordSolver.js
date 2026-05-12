@@ -219,9 +219,32 @@ function selectNextSlot(slots, assignment, words, usedWords, intersections) {
     // Returns:
     //   slot with minimum remaining values (fewest candidates)
     
-    // TODO: Find unassigned slots
-    // TODO: For each, count candidate words
-    // TODO: Return slot with fewest candidates
+    let bestSlot = null;
+    let minCandidates = Infinity;
+    
+    // Find unassigned slots
+    for (const slot of slots) {
+        // Skip already assigned slots
+        if (assignment[slot.id] !== undefined) continue;
+        
+        // Count candidate words for this slot
+        const candidates = getCandidates(slot, words, usedWords, assignment, intersections);
+        const candidateCount = candidates.length;
+        
+        // If any slot has zero candidates, this path is dead
+        if (candidateCount === 0) {
+            return null;
+        }
+        
+        // Track slot with fewest candidates (MRV heuristic)
+        if (candidateCount < minCandidates) {
+            minCandidates = candidateCount;
+            bestSlot = slot;
+        }
+    }
+    
+    // Return slot with fewest candidates
+    return bestSlot;
 }
 
 // Helper 9: Apply word placement to grid
