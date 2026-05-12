@@ -257,10 +257,22 @@ function applyPlacement(grid, slot, word) {
     // Returns:
     //   new grid with word placed
     
-    // TODO: Create deep copy of grid
-    // TODO: For each position in slot
-    // TODO: Place letter from word
-    // TODO: Return updated grid
+    // Create deep copy of grid
+    const newGrid = grid.map(row => [...row]);
+    
+    // For each position in slot, place letter from word
+    if (slot.direction === 'horizontal') {
+        for (let i = 0; i < word.length; i++) {
+            newGrid[slot.row][slot.col + i] = word[i];
+        }
+    } else { // vertical direction
+        for (let i = 0; i < word.length; i++) {
+            newGrid[slot.row + i][slot.col] = word[i];
+        }
+    }
+    
+    // Return updated grid
+    return newGrid;
 }
 
 // Helper 10: Convert grid to formatted output string
@@ -271,9 +283,14 @@ function gridToString(grid) {
     // Returns:
     //   string with rows joined by newlines
     
-    // TODO: Join each row into string
-    // TODO: Join rows with newline character
-    // TODO: Return formatted string
+    // Join each row into string
+    const rowStrings = [];
+    for (let i = 0; i < grid.length; i++) {
+        rowStrings.push(grid[i].join(''));
+    }
+    
+    // Join rows with newline character and return
+    return rowStrings.join('\n');
 }
 
 // Helper 11: Validate final solution is complete
