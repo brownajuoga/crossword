@@ -302,10 +302,40 @@ function validateSolution(grid, originalGrid) {
     // Returns:
     //   boolean - true if solution is valid
     
-    // TODO: Check all numbers replaced with letters
-    // TODO: Check dots remain dots
-    // TODO: Check no empty/invalid cells
-    // TODO: Verify all placed words exist in dictionary
+    // Check dimensions match
+    if (grid.length !== originalGrid.length || grid[0].length !== originalGrid[0].length) {
+        return false;
+    }
+    
+    // Check all cells
+    for (let i = 0; i < grid.length; i++) {
+        for (let j = 0; j < grid[0].length; j++) {
+            const originalCell = originalGrid[i][j];
+            const solvedCell = grid[i][j];
+            
+            // Check dots remain dots
+            if (originalCell === '.') {
+                if (solvedCell !== '.') {
+                    return false;
+                }
+            }
+            // Check numbers are replaced with letters (a-z, A-Z)
+            else if (originalCell >= '0' && originalCell <= '9') {
+                // Should be a letter
+                if (!(solvedCell >= 'a' && solvedCell <= 'z') && 
+                    !(solvedCell >= 'A' && solvedCell <= 'Z')) {
+                    return false;
+                }
+            }
+            // Any other character is invalid
+            else {
+                return false;
+            }
+        }
+    }
+    
+    // Check no empty/invalid cells (all good already checked above)
+    return true;
 }
 
 // Helper 12: Count total numbers in grid (sum of all digits)
