@@ -223,5 +223,4 @@ if (typeof module !== 'undefined' && module.exports) {
 // Export for ES modules
 export { crosswordSolver };
 
-
 crosswordSolver(puzzle, words)
