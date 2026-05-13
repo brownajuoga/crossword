@@ -119,17 +119,16 @@ Solves the crossword puzzle with given words.
 
 ```
 crosswordSolver.js
-├── parsePuzzle()         # Grid validation and 2D conversion
-├── validateWords()       # Word list validation
-├── findWordSlots()       # Identify all possible word placements
-├── buildIntersections()  # Map crossing word relationships
-├── canPlaceWord()        # Constraint verification
-├── getCandidates()       # Filter possible words for slots
-├── selectNextSlot()      # MRV heuristic for optimization
-├── backtrack()          # Core recursive solving algorithm
-├── applyPlacement()     # Grid state management
-├── validateSolution()   # Final solution verification
-└── gridToString()       # Output formatting
+└── crosswordSolver()        # Main entry point
+    ├── Input Validation     # Basic checks for types, duplicates, and empty strings
+    ├── Grid Parsing         # Converts puzzle string to 2D array and validates characters
+    ├── Slot Identification  # Scans grid for horizontal and vertical word placements
+    ├── Constraint Matching  # Verifies numeric hints match starting slots
+    └── Backtracking Solver  # Recursive DFS to find unique solution
+        ├── canPlace()       # Validates word fit and overlaps
+        ├── place()          # Writes word to grid for exploration
+        ├── unplace()        # Removes word for backtracking
+        └── solve()          # Core recursion and uniqueness check
 ```
 
  ## Examples
