@@ -1,25 +1,6 @@
-/**
- * crosswordSolver.js
- * 
- * This module implements a crossword puzzle solver using a backtracking algorithm.
- * It identifies potential word slots in a given grid and attempts to fill them
- * with a provided list of words while ensuring a unique solution exists.
- */
-
-/**
- * Main function to solve the crossword puzzle.
- * 
- * @param {string} puzzle - A string representing the empty puzzle grid.
- *                          Numbers (0, 1, 2) indicate words starting at that cell.
- *                          Dots (.) indicate empty/blocked spaces.
- *                          Newlines (\n) separate rows.
- * @param {string[]} words - An array of words to fill the puzzle.
- */
 function crosswordSolver(puzzle, words) {
-    // ---------------------------------------------------------
     // 1. INITIAL INPUT VALIDATION
-    // ---------------------------------------------------------
-
+     
     // Ensure puzzle is a string and words is an array
     if (typeof puzzle !== 'string' || !Array.isArray(words)) {
         console.log('Error');
@@ -37,10 +18,9 @@ function crosswordSolver(puzzle, words) {
         console.log('Error');
         return;
     }
-
-    // ---------------------------------------------------------
+ 
+    
     // 2. GRID PARSING AND FORMAT VALIDATION
-    // ---------------------------------------------------------
 
     const rows = puzzle.split('\n');
     const height = rows.length;
@@ -48,7 +28,7 @@ function crosswordSolver(puzzle, words) {
     const grid = [];
 
     for (let r = 0; r < height; r++) {
-        // Ensure all rows have the same width
+        // Ensures all rows have the same width
         if (rows[r].length !== width) {
             console.log('Error');
             return;
@@ -58,7 +38,7 @@ function crosswordSolver(puzzle, words) {
         for (let c = 0; c < width; c++) {
             const char = rows[r][c];
             
-            // Validate character types (only '.', '0', '1', '2' allowed for valid starts)
+            // Validates character types (only '.', '0', '1', '2' allowed for valid starts)
             if (char !== '.' && (char < '0' || char > '2')) {
                 // If the character is a digit > 2, it's an error based on standard H/V directions
                 if (char >= '3' && char <= '9') {
@@ -74,9 +54,9 @@ function crosswordSolver(puzzle, words) {
         grid.push(gridRow);
     }
 
-    // ---------------------------------------------------------
+   
     // 3. WORD SLOT IDENTIFICATION
-    // ---------------------------------------------------------
+     
 
     const slots = [];
     for (let r = 0; r < height; r++) {
@@ -113,12 +93,10 @@ function crosswordSolver(puzzle, words) {
             }
         }
     }
-
-    // ---------------------------------------------------------
+ 
     // 4. CONSTRAINT VALIDATION
-    // ---------------------------------------------------------
-
-    // Verify that the number of slots starting at each cell matches the numeric hint
+   
+    // Verifies that the number of slots starting at each cell matches the numeric hint
     for (let r = 0; r < height; r++) {
         for (let c = 0; c < width; c++) {
             if (grid[r][c] === '.') continue;
@@ -133,15 +111,13 @@ function crosswordSolver(puzzle, words) {
         }
     }
 
-    // The number of identified slots must exactly match the number of provided words
+    // Ensures the number of identified slots must exactly match the number of provided words
     if (slots.length !== words.length) {
         console.log('Error');
         return;
     }
-
-    // ---------------------------------------------------------
+ 
     // 5. BACKTRACKING SOLVER
-    // ---------------------------------------------------------
 
     // workingGrid will store the characters as we place them
     const workingGrid = grid.map(row => row.map(cell => cell === '.' ? '.' : null));
@@ -200,7 +176,7 @@ function crosswordSolver(puzzle, words) {
 
         const slot = slots[slotIdx];
         
-        // Try each word for the current slot
+        // Tries each word for the current slot
         for (let i = 0; i < wordsWithStatus.length; i++) {
             const wordObj = wordsWithStatus[i];
             
@@ -229,9 +205,7 @@ function crosswordSolver(puzzle, words) {
     // Start solving from the first slot
     solve(0);
 
-    // ---------------------------------------------------------
     // 6. OUTPUT GENERATION
-    // ---------------------------------------------------------
 
     // Puzzle must have EXACTLY one unique solution
     if (solutions.length === 1) {
@@ -248,3 +222,6 @@ if (typeof module !== 'undefined' && module.exports) {
 
 // Export for ES modules
 export { crosswordSolver };
+
+
+crosswordSolver(puzzle, words)
